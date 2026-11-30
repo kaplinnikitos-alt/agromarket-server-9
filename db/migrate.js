@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { readdirSync, readFileSync } from 'node:fs';
 import bcrypt from 'bcryptjs'; // тот же пакет, что в routes/auth.js
 import { pool } from './pool.js';
 
@@ -47,6 +48,14 @@ async function migrate() {
     await pool.query(sql);
   }
 
+  // Пронумерованные миграции (ЛР13): db/013_....sql, db/014_....sql — по порядку номеров.
+  // Каждая написана повторяемой (IF NOT EXISTS), поэтому при каждом запуске это безопасно
+  const files = readdirSync('./db').filter((f) => /^\d{3}_.+\.sql$/.test(f)).sort();
+  for (const file of files) {
+    await pool.query(readFileSync(`./db/${file}`, 'utf-8'));
+    console.log(`  применена ${file}`);
+  }
+
   // Администратор: создаём, только если заданы данные и его ещё нет
   const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
   if (ADMIN_EMAIL && ADMIN_PASSWORD) {
@@ -58,7 +67,7 @@ async function migrate() {
       [ADMIN_EMAIL.toLowerCase(), hash],
     );
   }
-  console.log(`Миграция выполнена (инструкций: ${statements.length})`);
+  console.log(`Миграция выполнена (инструкций: ${statements.length}, файлов: ${files.length})`);
 }
 
 migrate()
