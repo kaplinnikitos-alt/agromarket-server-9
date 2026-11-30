@@ -1,4 +1,6 @@
 -- Порядок DROP: сначала те, кто ссылается на других
+DROP TABLE IF EXISTS purchase_items; -- заказы из корзины (ЛР13) ссылаются на users и products
+DROP TABLE IF EXISTS purchases;
 DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS products;
 DROP TABLE IF EXISTS users;
