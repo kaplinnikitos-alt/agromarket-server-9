@@ -27,3 +27,15 @@
 ### Changed
 - `db:migrate` применяет и пронумерованные файлы `db/NNN_*.sql`.
 - Товар, на который есть заказы, удалить нельзя (409).
+
+## [1.2.0] — 2026-12-06
+
+### Added
+- Избранное: `GET /api/favorites`, `POST /api/favorites/:id`, `DELETE /api/favorites/:id` (только для вошедших, избранное всегда своё).
+- Миграция `db/014_favorites.sql`: таблица `favorites` с `PRIMARY KEY (user_id, product_id)` и каскадным удалением.
+- Тесты избранного (права, дубли и гонка, валидация, каскад); запросы избранного в Postman-коллекции.
+- Шаблон описания PR (`.github/pull_request_template.md`).
+
+### Changed
+- `db/schema.sql` удаляет `favorites` первой (ссылается на `users` и `products`); `/api/about` возвращает версию `1.2`.
+

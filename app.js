@@ -9,6 +9,7 @@ import productsRouter from './routes/products.js';
 import ordersRouter from './routes/orders.js';
 import categoriesRouter from './routes/categories.js';
 import purchasesRouter from './routes/purchases.js';
+import favoritesRouter from './routes/favorites.js';
 
 const app = express();
 
@@ -55,7 +56,7 @@ app.get('/api/health', async (req, res) => {
 });
 
 app.get('/api/about', (req, res) => {
-  res.json({ name: 'АгроМаркет', version: '1.1', author: AUTHOR });
+  res.json({ name: 'АгроМаркет', version: '1.2', author: AUTHOR });
 });
 
 app.use('/api/auth', authRouter);
@@ -63,6 +64,7 @@ app.use('/api/products', productsRouter);
 app.use('/api/orders', ordersRouter);
 app.use('/api/categories', categoriesRouter);
 app.use('/api/purchases', purchasesRouter); // заказы из корзины (ЛР13)
+app.use('/api/favorites', favoritesRouter); // избранные товары (ЛР14)
 
 // Сюда доходят только запросы, которые не обработал ни один маршрут
 app.use((req, res) => {
